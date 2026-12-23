@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+  namespace: microservices
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  USER_SERVICE_URL: http://user-service:8080
+  AUTH_SERVICE_URL: http://auth-service:8081
+  ORDER_SERVICE_URL: http://order-service:8082
+  PAYMENT_SERVICE_URL: http://payment-service:8083
+  AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
+  MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
