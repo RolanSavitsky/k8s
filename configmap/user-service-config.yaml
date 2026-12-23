@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-config
+  namespace: microservices
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  DB_HOST: user-db
+  DB_PORT: "5432"
+  DB_NAME: user_db
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  AUTH_JWKS_URI: http://auth-service:8081/.well-known/jwks.json
+  MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
